@@ -1,0 +1,38 @@
+# Maintainer: Timur Kh. <timka@timka.su>
+pkgname=fonts-helper
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Categorise, filter and preview the fonts installed on your system"
+arch=('any')
+url="https://github.com/fonts-helper/fonts-helper"
+license=('MIT')
+depends=('python' 'python-pyqt6' 'python-fonttools' 'fontconfig')
+makedepends=('python')
+optdepends=('python-brotli: WOFF2 font support')
+source=()
+_appid="io.github.fonts_helper.FontsHelper"
+
+package() {
+  # The PKGBUILD lives in packaging/, so $startdir points there and the
+  # project root is one level up.
+  local _root="$startdir/.."
+  cd "$_root"
+
+  # The application package, importable from the system site-packages dir.
+  local _site
+  _site="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+  install -d "$pkgdir$_site"
+  cp -r "$_root/src/fonts_helper" "$pkgdir$_site/"
+  find "$pkgdir$_site/fonts_helper" -name '__pycache__' -type d -exec rm -rf {} +
+
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/fonts-helper" <<'LAUNCH'
+#!/bin/sh
+exec python -m fonts_helper "$@"
+LAUNCH
+
+  install -Dm644 "$_root/packaging/${_appid}.desktop" \
+    "$pkgdir/usr/share/applications/${_appid}.desktop"
+  install -Dm644 "$_root/packaging/${_appid}.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/${_appid}.svg"
+  install -Dm644 "$_root/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

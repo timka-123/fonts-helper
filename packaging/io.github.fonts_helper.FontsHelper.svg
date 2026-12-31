@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c8df6"/>
+      <stop offset="1" stop-color="#1a73e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#g)"/>
+  <!-- A serifed 'A': the app is about letterforms, so the icon is one. -->
+  <path fill="#ffffff" d="M128 56 L186 196 L162 196 L147 158 L109 158 L94 196 L70 196 Z
+                          M118 136 L138 136 L128 104 Z"/>
+  <rect x="64" y="206" width="128" height="10" rx="5" fill="#ffffff" opacity="0.55"/>
+</svg>

@@ -1,0 +1,25 @@
+[project]
+name = "fonts-helper"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Timur Kh.", email = "timka@timka.su" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "brotli>=1.2.0",
+    "fonttools>=4.67.0",
+]
+
+[project.scripts]
+fonts-helper = "fonts_helper.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
