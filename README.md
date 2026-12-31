@@ -18,7 +18,7 @@ qualities you actually search by:
 | --- | --- |
 | **Style** | Rounded, Square, Pixel, Geometric, High contrast |
 | **Serifs** | Has serifs, No serifs, Slab serifs |
-| **Texture** (потертости, штрихи, разрезы) | Distressed, Striped / inline, Cut / stencil, Outlined, Shadowed |
+| **Texture** | Distressed, Striped / inline, Cut / stencil, Outlined, Shadowed |
 
 **Explains itself.** Open any font and the specimen page tells you *why* it was
 categorised that way — "name contains serif", "panose: serif style 2 agrees",
