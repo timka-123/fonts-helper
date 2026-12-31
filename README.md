@@ -3,7 +3,7 @@
 A desktop app for Linux that categorises every font installed on your system,
 lets you filter them by how they *look*, and previews your own text in each one.
 
-Built for KDE/Qt with PyQt6. It reads your real font collection through
+It reads your real font collection through
 fontconfig, so it shows exactly the fonts your other applications can use.
 
 ![Browse view](docs/screenshot-browse.png)
